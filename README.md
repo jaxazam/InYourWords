@@ -62,8 +62,7 @@ Before changing anything, read:
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the goals, the limits and
   the shape of the code
 - [docs/QUALITY.md](docs/QUALITY.md) for the checks every change must pass
-- [AGENTS.md](AGENTS.md) for the working rules, written for coding agents and
-  useful for people
+- [AGENTS.md](AGENTS.md) for the short working notes that coding agents read
 
 AI coding agents help write this project. A person reviews every change.
 
