@@ -32,7 +32,8 @@ intended design, and [Open questions](#open-questions) lists what is undecided.
 - **Two databases.** SQLite is the default and needs no setup. PostgreSQL is
   supported for people who run one. The tool creates its own tables.
 - **Personal material stays out of the repository.** Writing, settings,
-  databases and trained models live in a data folder the user chooses.
+  databases and trained models live outside it, in a data folder or database
+  the user chooses.
 - **Raw exports are read-only.** The tool never changes a file the user gives
   it.
 - **Rows are never deleted.** A row that should not be used is excluded with a
