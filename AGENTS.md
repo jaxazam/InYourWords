@@ -78,7 +78,8 @@ Imports point inward. `cli` may import everything. `sources`, `stores` and
 - Use absolute imports.
 - Write names and messages in plain words. The users are not programmers. An
   error message says what happened and the next command to run.
-- Send output through the console module. Logs carry IDs and counts.
+- Send output through the console module in `cli/`. Logs carry IDs and
+  counts.
 - Comments say why. The code says what.
 - A new dependency needs a reason in the pull request. Prefer the standard
   library.
