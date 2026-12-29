@@ -54,8 +54,9 @@ Imports point inward. `cli` may import everything. `sources`, `stores` and
 
 1. **Records are written once.** A stage returns verdicts. Only the runner
    saves them.
-2. **A stage is a pure function** of the records it is given. Changing what a
-   stage decides means raising its version.
+2. **A stage is a pure function** of its arguments. A stage that needs a
+   model receives one as an argument. Changing what a stage decides means
+   raising its version.
 3. **Settings arrive as an argument**, through the run context. Only `cli/`
    reads the environment or a settings file.
 4. **Text carries its privacy level.** Raise a level by calling the stage

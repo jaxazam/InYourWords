@@ -123,9 +123,9 @@ Imports point inward:
 - `sources`, `stores` and `egress` do not import each other.
 
 An interface exists only where a second implementation is real. Stores have
-two (SQLite and PostgreSQL). Sources will have several. Training has one
-target, so Tinker is a plain module in `egress/` with no interface in front
-of it.
+two (SQLite and PostgreSQL). Sources will have several. Models have a
+provider and the fake used in tests. Training has one target, so Tinker is a
+plain module in `egress/` with no interface in front of it.
 
 ## Core ideas
 
@@ -136,6 +136,9 @@ verdict, and verdicts are appended to a table that is never updated.
 
 - **A stage is a pure function.** It takes records and returns verdicts. It
   does no reading, writing or network calls of its own.
+- **A stage that needs a model is handed one.** The model arrives as an
+  argument. The CLI wires in one that goes through the consent gate, and
+  tests pass a fake. The stage itself never imports a network library.
 - **One runner does the rest.** The runner fetches the records a stage has not
   judged yet, calls the stage, saves the verdicts and counts rows in and out.
   No other code saves a verdict.
@@ -143,7 +146,7 @@ verdict, and verdicts are appended to a table that is never updated.
   filter, a tagger). A set stage must see many records at once (duplicate
   detection, assigning a whole email thread to one split).
 - **Eligibility is a query.** A record is eligible for training when the
-  current version of every stage has judged it and none excluded it.
+  current version of every enabled stage has judged it and none excluded it.
 - **Derived text is a new row.** A stage that produces text, such as the
   sanitizer, stores its output beside the record, keyed by record and stage
   version. The record keeps its original text.

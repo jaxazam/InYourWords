@@ -71,7 +71,9 @@ it. The linter selects these rule families:
 Two architecture rules are enforced here with banned imports:
 
 - Network libraries are banned everywhere except `egress/`.
-- `os.environ` and `os.getenv` are banned everywhere except `cli/`.
+- `os.environ` and `os.getenv` are banned everywhere except `cli/` and
+  `tests/conftest.py`, the one test file that reads the PostgreSQL test
+  address.
 
 Adding a network library to the project means adding it to the banned list in
 the same pull request.
@@ -116,9 +118,9 @@ A new package gets a contract in the pull request that creates it.
 
 | Tier | Folder | Covers | Runs |
 |---|---|---|---|
-| Unit | `tests/unit/` | Stages, IDs, the run context, the runner with an in-memory store | Every change |
-| Contract | `tests/contract/` | One suite per port, run against every adapter | Every change (SQLite), CI (PostgreSQL) |
-| Architecture | `tests/architecture/` | Module size, type checker rejections | Every change |
+| Unit | `tests/unit/` | Stages, IDs, the run context, the runner with an in-memory store | After every change |
+| Contract | `tests/contract/` | One suite per port, run against every adapter | Before every commit (SQLite), CI (PostgreSQL) |
+| Architecture | `tests/architecture/` | Module size, type checker rejections | Before every commit, and CI |
 | End-to-end | `tests/e2e/` | The real command on a synthetic mailbox | Before every commit, and CI |
 
 Contract tests are how two databases stay alike. The suite is written once
@@ -247,6 +249,7 @@ max-complexity = 10
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "PLR2004"]
+"tests/conftest.py" = ["TID251"]
 "src/inyourwords/egress/**" = ["TID251"]
 "src/inyourwords/cli/**" = ["TID251"]
 
