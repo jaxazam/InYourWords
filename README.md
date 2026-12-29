@@ -2,27 +2,26 @@
 
 Teach an AI model to write the way you do, using your own writing.
 
-> **Status: early design.** There is nothing to install yet. The plan is in
-> [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+> InYourWords is in early development and has no release to install.
+> [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) holds the design and the plan.
 
 ## What it is
 
 InYourWords is a command-line tool. You give it writing you have already
-done, starting with your sent email. It prepares that writing as training
-examples and uses them to fine-tune a language model, so the model drafts
-text that sounds like you.
+done, such as your sent email. It prepares that writing as training examples
+and uses them to fine-tune a language model, so the model drafts text that
+sounds like you.
 
-It is built for people who can copy a command into a terminal. You should not
-need to read or change code to use it.
+You need to be able to copy a command into a terminal. You do not need to
+read or change code.
 
 ## Why
 
-A general assistant writes in a general voice. Describing your style in a
-prompt only goes so far. Training a model on things you really wrote goes
-further, and preparing that writing safely is most of the work. This tool
-does that work.
+A general assistant writes in a general voice, and describing your style in a
+prompt only goes so far. Training a model on things you wrote goes further.
+Most of that work is preparing the writing safely, and this tool does it.
 
-## How it will work
+## How it works
 
 1. **Collect.** Point the tool at an export of your writing. It reads the
    file and never changes it.
@@ -34,11 +33,7 @@ does that work.
 5. **Use and improve.** Optionally, it hosts the model and learns from your
    corrections.
 
-Work starts with steps 1 to 3 for email.
-
 ## Your writing stays yours
-
-These are design commitments. The code that keeps them is not written yet.
 
 - Your writing, your settings and your trained model are never stored in
   this project. Your writing and settings stay on your machine.
@@ -48,21 +43,17 @@ These are design commitments. The code that keeps them is not written yet.
 - You can ask why any piece of writing was kept or left out.
 - The project collects no usage data.
 
-## Getting started
-
-Not yet. Install and first-run instructions arrive with the first release.
-
 ## Contributing
 
-The project is built in the open by one maintainer who is learning as it
-goes. Questions and ideas are welcome as issues.
+One maintainer builds the project in the open and is learning along the way.
+Questions and ideas are welcome as issues.
 
 Before changing anything, read:
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the goals, the limits and
   the shape of the code
 - [docs/QUALITY.md](docs/QUALITY.md) for the checks every change must pass
-- [AGENTS.md](AGENTS.md) for the short working notes that coding agents read
+- [AGENTS.md](AGENTS.md) for the instructions coding agents follow
 
 AI coding agents help write this project. A person reviews every change.
 
